@@ -12,22 +12,6 @@ RestDb spawns a RESTful HTTP/HTTPS server that exposes a series of APIs allowing
 - `RestDb.McpServer` follows Voltaic's stricter MCP conformance: stream transports require `initialize` first, invalid tool arguments come back as `isError` tool results, and stateless `2026-07-28` requests need `clientCapabilities` in `_meta`. See [MCP_API.md](MCP_API.md#transport-notes).
 - Telemetry now includes Voltaic's MCP transport metrics and spans (MCP server) and SyslogLogging's log metrics (RestDb). See [TELEMETRY.md](TELEMETRY.md).
 
-## New in v2.1.0
-
-- Built-in observability: metrics and traces for every API operation, workflow stage, database call, authentication decision, configuration change, MCP tool call, and MCP to RestDb request, on top of Watson's HTTP telemetry. Exported through [Radiant](https://www.nuget.org/packages/Radiant) over OTLP and an in-process Prometheus endpoint, configured in the `Telemetry` section of `restdb.json` (and `RESTDB_MCP_*` variables for the MCP server).
-- MCP tool calls and the RestDb requests behind them share one trace (W3C `traceparent` propagation).
-- Docker Compose adds Prometheus, Tempo, and Grafana with five provisioned dashboards (Overview, API, Database, MCP, Runtime and Configuration), and the dashboard gains an External services card. See [TELEMETRY.md](TELEMETRY.md).
-- Fixed: the root page declared an invalid charset (`utf8`), which made the MCP `restdb_check_system_health` tool fail.
-
-## New in v2.0.0
-
-- Targets `net8.0` and `net10.0`, with native SQL Server, MySQL, PostgreSQL, and SQLite implementations (no `DatabaseWrapper`).
-- Bearer-token authentication alongside the API key header, and runtime-editable `restdb.json` and `context.json` APIs with `_context` enrichment on metadata routes.
-- The RestDb dashboard for browsing schemas, rows, and table operations, with settings and context editors and a SQL query console.
-- `RestDb.McpServer` exposes the RestDb API over MCP HTTP, TCP, WebSocket, and stdio (Voltaic 2.1.0), and works with current MCP clients including Claude Code 2.1.x, Codex, and the MCP Inspector.
-- **Security:** MCP listeners bind to loopback by default, reject browser origins other than loopback (extend with `--allowed-origins`), and support an optional bearer token on HTTP and WebSocket (`--mcp-token`). See [MCP_API.md](MCP_API.md#access-control).
-- Docker Compose runs the published `restdb`, `restdb-dashboard`, and `restdb-mcp` images.
-
 See [CHANGELOG.md](CHANGELOG.md) for full details and earlier versions.
 
 ## Important Notes
@@ -171,7 +155,7 @@ The dashboard supports:
 - editing database context and table context in-place
 - editing and reloading the full `restdb.json` and `context.json` documents via modal editors
 
-`context.json` is a shared multi-database metadata file shaped like:
+`context.json` is a shared multi-database metadata file. `Databases` is an object keyed by database name (matching the `Name` of each database in `restdb.json`, case-insensitive), and each database's `Tables` is an object keyed by table name:
 
 ```json
 {
@@ -180,6 +164,13 @@ The dashboard supports:
       "Context": "This database has example information.",
       "Tables": {
         "person": "Contains information about people, primary key is person_id."
+      }
+    },
+    "inventory": {
+      "Context": "This database tracks products and stock levels.",
+      "Tables": {
+        "product": "Product catalog, primary key is product_id.",
+        "stock": "Stock on hand per product, product_id references product."
       }
     }
   }
