@@ -131,7 +131,7 @@ try
 
     configuration.Validate();
     RestDbTestRuntime.Configure(configuration);
-    exitCode = await ConsoleRunner.RunAsync(RestDbTestSuites.All, resultsPath: resultsPath);
+    exitCode = await ConsoleRunner.RunAsync(RestDbTestSuites.All, new ConsoleRunnerOptions { JsonResultsPath = resultsPath });
 }
 catch (Exception e)
 {

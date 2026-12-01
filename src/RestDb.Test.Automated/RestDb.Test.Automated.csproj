@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Touchstone.Cli" Version="0.2.0" />
+    <PackageReference Include="Touchstone.Cli" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>

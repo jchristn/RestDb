@@ -18,8 +18,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Radiant" Version="0.1.2" />
-    <PackageReference Include="Voltaic" Version="2.2.1" />
+    <PackageReference Include="Radiant" Version="0.1.4" />
+    <PackageReference Include="Voltaic" Version="2.4.1" />
   </ItemGroup>
 
 </Project>

@@ -9,6 +9,9 @@ Dependencies
 - Voltaic 2.2.1 (from 2.1.0), Watson 7.2.2 (from 7.2.0), SyslogLogging 2.3.1 (from 2.2.2), Microsoft.Data.SqlClient 7.1.1 (from 7.1.0).
 - Tests: Touchstone.Core, Touchstone.Cli, Touchstone.XunitAdapter, and Touchstone.NunitAdapter 0.2.0 (from 0.1.12); NUnit 5.0.0 (from 4.6.1).
 - Packages: RestDb 2.1.1 and RestDb.McpServer 2.1.1.
+- Follow-up refresh: Watson 7.3.3, SyslogLogging 2.4.2, Voltaic 2.4.1, Radiant 0.1.4, Inputty 1.0.15, Microsoft.Data.SqlClient 8.0.0 (resolves the transitive System.Security.Cryptography.Pkcs advisory GHSA-846f-f764-76mx), MySqlConnector 3.0.0. Microsoft.Data.Sqlite and Npgsql move to 11.0.0 on net10.0 and to 10.0.15 / 10.0.4 on net8.0 (the 11.x packages are net10.0-only).
+- Tests: Touchstone 1.1.0 (Core, Cli, NunitAdapter) and Touchstone.Xunit2Adapter 1.1.0 (replaces Touchstone.XunitAdapter); suite IDs use `-` instead of `.` (`QueryBuilder-Sqlite`, `LiveApi-Sqlite`); Microsoft.NET.Test.Sdk 18.12.0, xunit.runner.visualstudio 4.0.1, NUnit3TestAdapter 6.3.1.
+- Dashboard: react-router 8.5.3 (Dependabot alerts #21-#26).
 
 MCP behavior (from Voltaic 2.1.1 through 2.2.1)
 

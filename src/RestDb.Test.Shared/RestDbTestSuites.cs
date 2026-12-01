@@ -131,7 +131,7 @@ public static class RestDbTestSuites
 
     private static TestSuiteDescriptor QueryBuilderSuite(string providerName)
     {
-        string suiteId = "QueryBuilder." + providerName;
+        string suiteId = "QueryBuilder-" + providerName;
         List<TestCaseDescriptor> cases = new List<TestCaseDescriptor>();
 
         foreach (QueryBuilderCaseDefinition definition in QueryBuilderCases)
@@ -315,7 +315,7 @@ public static class RestDbTestSuites
     private static TestSuiteDescriptor LiveApiSuite()
     {
         DbTypeEnum provider = RestDbTestRuntime.Configuration.DatabaseType;
-        string suiteId = "LiveApi." + provider;
+        string suiteId = "LiveApi-" + provider;
         List<TestCaseDescriptor> cases = new List<TestCaseDescriptor>();
 
         foreach (LiveApiCaseDefinition definition in LiveApiCases)

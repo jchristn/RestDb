@@ -1,7 +1,6 @@
 namespace RestDb.Test.Nunit;
 
-using System.Collections;
-using System.Threading;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using RestDb.Test.Shared;
@@ -11,15 +10,15 @@ using Touchstone.NunitAdapter;
 [TestFixture]
 public sealed class RestDbTouchstoneNunitTests
 {
-    private static IEnumerable TestCases()
+    private static IEnumerable<TestCaseData> TestCases()
     {
-        return new TouchstoneTestCaseSource(RestDbTestSuites.All);
+        return TouchstoneNunitCases.From(RestDbTestSuites.All);
     }
 
     [Test]
     [TestCaseSource(nameof(TestCases))]
-    public async Task RunTest(TestCaseDescriptor testCase)
+    public Task RunTest(TestCaseDescriptor testCase)
     {
-        await testCase.ExecuteAsync(CancellationToken.None);
+        return TouchstoneNunit.ExecuteAsync(testCase, null, null, TestContext.CurrentContext.CancellationToken);
     }
 }

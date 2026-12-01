@@ -1,35 +1,29 @@
 namespace RestDb.Test.Xunit;
 
-using System.Threading;
 using System.Threading.Tasks;
 using RestDb.Test.Shared;
-using Touchstone.Core;
+using Touchstone.Xunit2Adapter;
 using global::Xunit;
+using global::Xunit.Abstractions;
 
 public sealed class RestDbTouchstoneXunitTests
 {
-    public static TheoryData<TestCaseDescriptor> TestCases()
+    private readonly ITestOutputHelper _Output;
+
+    public RestDbTouchstoneXunitTests(ITestOutputHelper output)
     {
-        TheoryData<TestCaseDescriptor> data = new TheoryData<TestCaseDescriptor>();
+        _Output = output;
+    }
 
-        foreach (TestSuiteDescriptor suite in RestDbTestSuites.All)
-        {
-            foreach (TestCaseDescriptor testCase in suite.Cases)
-            {
-                if (!testCase.Skip)
-                {
-                    data.Add(testCase);
-                }
-            }
-        }
-
-        return data;
+    public static TheoryData<TouchstoneXunit2Case> TestCases()
+    {
+        return TouchstoneXunit2Cases.From<RestDbTestSuiteProvider>();
     }
 
     [Theory]
     [MemberData(nameof(TestCases))]
-    public async Task RunTest(TestCaseDescriptor testCase)
+    public Task RunTest(TouchstoneXunit2Case testCase)
     {
-        await testCase.ExecuteAsync(CancellationToken.None);
+        return TouchstoneXunit2.ExecuteAsync(testCase, _Output);
     }
 }
